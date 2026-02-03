@@ -1,0 +1,125 @@
+:root {
+    --primary: #6c5ce7;
+    --secondary: #a29bfe;
+    --bg: #2d3436;
+    --text: #dfe6e9;
+    --surface: #3e4446;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.screen {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+    text-align: center;
+}
+
+.screen.active { display: flex; }
+
+/* UI Elements */
+.primary-btn, .secondary-btn {
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 10px 0;
+    width: 100%;
+    transition: transform 0.1s;
+}
+
+.primary-btn { background-color: var(--primary); color: white; }
+.secondary-btn { background-color: var(--surface); color: var(--text); }
+.primary-btn:active { transform: scale(0.98); }
+
+input, select {
+    padding: 15px;
+    border-radius: 10px;
+    border: 2px solid var(--surface);
+    background: #1e2223;
+    color: white;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+/* Avatar */
+.avatar-selector { margin-bottom: 20px; }
+#my-avatar { width: 100px; height: 100px; border-radius: 50%; border: 3px solid var(--primary); }
+
+/* Game Area */
+.meme-box {
+    width: 100%;
+    height: 300px;
+    background: #000;
+    margin: 10px 0;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.meme-content {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* --- DEEP FRIED MODE CSS --- */
+.deep-fried {
+    filter: contrast(200%) saturate(500%) sepia(50%) hue-rotate(10deg) blur(0.5px);
+}
+
+/* Timer */
+.timer-bar {
+    width: 100%;
+    height: 6px;
+    background: #444;
+    border-radius: 3px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+#timer-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 100%;
+    transition: width 1s linear;
+}
+
+.input-area { display: flex; flex-direction: column; gap: 5px; }
+.platform-select { display: flex; gap: 5px; }
+#btn-submit { width: 60px; margin: 0; }
+
+.player-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.player-card {
+    background: var(--surface);
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+}
+
+.hidden { display: none; }

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Scroll Hole</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+
+    <div id="login-screen" class="screen active">
+        <h1>THE SCROLL HOLE</h1>
+        
+        <div class="avatar-selector">
+            <img id="my-avatar" src="https://api.dicebear.com/7.x/fun-emoji/svg?seed=meme1" alt="Avatar">
+            <button id="randomize-avatar" class="secondary-btn">🎲 New Face</button>
+        </div>
+
+        <input type="text" id="username" placeholder="Enter your nickname" maxlength="12">
+        
+        <div class="menu-actions">
+            <button id="btn-create" class="primary-btn">Create Party</button>
+            <div class="join-group">
+                <input type="text" id="room-code-input" placeholder="CODE" maxlength="4">
+                <button id="btn-join" class="secondary-btn">Join</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="lobby-screen" class="screen">
+        <h2>Room Code: <span id="display-room-code"></span></h2>
+        <div id="player-list" class="player-grid"></div>
+        
+        <div id="host-controls" class="hidden">
+            <h3>Select Mode:</h3>
+            <select id="game-mode">
+                <option value="standard">Standard Scroll</option>
+                <option value="deepfried">Deep Fried (Hard)</option>
+                <option value="vine">Vine Speedround (7s)</option>
+                <option value="comments">The Comment Section</option>
+            </select>
+            <button id="btn-start" class="primary-btn">Start Game</button>
+        </div>
+        <p id="waiting-msg">Waiting for host...</p>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <div class="game-header">
+            <div class="timer-bar"><div id="timer-fill"></div></div>
+            <div class="round-info">Round <span id="round-count">1</span>/5</div>
+        </div>
+
+        <div id="meme-container" class="meme-box">
+            </div>
+
+        <div class="input-area">
+            <input type="text" id="guess-tagline" placeholder="What is this meme called?">
+            <div class="platform-select">
+                <select id="guess-platform">
+                    <option value="" disabled selected>Platform?</option>
+                    <option value="vine">Vine</option>
+                    <option value="tiktok">TikTok</option>
+                    <option value="twitter">Twitter</option>
+                    <option value="reddit">Reddit</option>
+                    <option value="youtube">YouTube</option>
+                </select>
+                <button id="btn-submit" class="primary-btn">🚀</button>
+            </div>
+            <div id="feedback-msg"></div>
+        </div>
+    </div>
+
+    <div id="results-screen" class="screen">
+        <h1>Game Over!</h1>
+        <div id="final-scoreboard"></div>
+        <button onclick="location.reload()" class="primary-btn">Play Again</button>
+    </div>
+
+    <script src="client.js"></script>
+</body>
+</html>
